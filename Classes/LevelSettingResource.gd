@@ -1,6 +1,6 @@
 extends Resource
 
-class_name LevelSettignResource
+class_name LevelSettingResource
 
 @export var level_number: int
 @export var rows: int

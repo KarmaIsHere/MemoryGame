@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://8rxx1br3slxb"]
+[gd_scene load_steps=5 format=3 uid="uid://8rxx1br3slxb"]
 
 [ext_resource type="FontFile" uid="uid://bm75g187aogqe" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="1_lxy7q"]
 [ext_resource type="LabelSettings" uid="uid://cw8mqxlnfpr2v" path="res://Resources/title_label_84.tres" id="2_83ytx"]
 [ext_resource type="PackedScene" uid="uid://cuwsiglf0gbng" path="res://Scenes/LevelButton/LevelButton.tscn" id="3_cmk6n"]
+[ext_resource type="PackedScene" uid="uid://c64yajvbyylgx" path="res://Scenes/FrontSprite/FrontSprite.tscn" id="4_i3fi7"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -23,11 +24,22 @@ color = Color(0.03173318, 0.32614473, 0.615655, 0.16470589)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -444.0
+offset_top = -354.5
+offset_right = 444.0
+offset_bottom = 354.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Spacer4" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
@@ -40,10 +52,15 @@ label_settings = ExtResource("2_83ytx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Spacer3" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="HBLevelButtons" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 12
+theme_override_constants/separation = 24
 
 [node name="LevelButton" parent="VBoxContainer/HBLevelButtons" instance=ExtResource("3_cmk6n")]
 layout_mode = 2
@@ -68,5 +85,30 @@ level_number = 5
 layout_mode = 2
 level_number = 6
 
+[node name="Spacer2" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="HBSprites" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 48
+
+[node name="FrontSprite" parent="VBoxContainer/HBSprites" instance=ExtResource("4_i3fi7")]
+layout_mode = 2
+
+[node name="FrontSprite2" parent="VBoxContainer/HBSprites" instance=ExtResource("4_i3fi7")]
+layout_mode = 2
+
+[node name="FrontSprite3" parent="VBoxContainer/HBSprites" instance=ExtResource("4_i3fi7")]
+layout_mode = 2
+
+[node name="FrontSprite4" parent="VBoxContainer/HBSprites" instance=ExtResource("4_i3fi7")]
+layout_mode = 2
+
+[node name="FrontSprite5" parent="VBoxContainer/HBSprites" instance=ExtResource("4_i3fi7")]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3

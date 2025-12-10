@@ -5,8 +5,12 @@ extends TextureButton
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var ls: LevelSettignResource = LevelDataSelector.get_level_setting(level_number)
+	var ls: LevelSettingResource = LevelDataSelector.get_level_setting(level_number)
 	if ls == null:
 		queue_free()
 	else:
 		label.text = "%dx%d" % [ls.get_cols(), ls.get_rows()]
+
+
+func _on_pressed() -> void:
+	SignalHub.on_level_selected.emit(level_number)
