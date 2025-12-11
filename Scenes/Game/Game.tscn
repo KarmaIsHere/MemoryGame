@@ -1,19 +1,21 @@
-[gd_scene load_steps=6 format=3 uid="uid://s4uxj62h2h73"]
+[gd_scene load_steps=8 format=3 uid="uid://s4uxj62h2h73"]
 
-[ext_resource type="Script" uid="uid://d0gortigccppe" path="res://Scenes/GameScreen/GameScreen.gd" id="1_gtmyu"]
-[ext_resource type="LabelSettings" uid="uid://b50jngbq4yeyh" path="res://Resources/font_36.tres" id="2_swhq7"]
-[ext_resource type="Texture2D" uid="uid://ckpqksqx3bowv" path="res://assets/ui/blue_button00.png" id="3_lqmns"]
-[ext_resource type="Texture2D" uid="uid://cb7dbl2eyccdi" path="res://assets/ui/green_button00.png" id="4_gnajj"]
-[ext_resource type="LabelSettings" uid="uid://d0klpn03t45b5" path="res://Resources/font_white_36.tres" id="5_gnajj"]
+[ext_resource type="Script" uid="uid://d0gortigccppe" path="res://Scenes/Game/Game.gd" id="1_y3kpf"]
+[ext_resource type="LabelSettings" uid="uid://b50jngbq4yeyh" path="res://Resources/font_36.tres" id="2_3k6gv"]
+[ext_resource type="Texture2D" uid="uid://ckpqksqx3bowv" path="res://assets/ui/blue_button00.png" id="3_1q8bt"]
+[ext_resource type="Texture2D" uid="uid://cb7dbl2eyccdi" path="res://assets/ui/green_button00.png" id="4_gvja8"]
+[ext_resource type="LabelSettings" uid="uid://d0klpn03t45b5" path="res://Resources/font_white_36.tres" id="5_m1o7v"]
+[ext_resource type="PackedScene" uid="uid://dd38ek76kdgsx" path="res://Scenes/Scorer/Scorer.tscn" id="6_3k6gv"]
+[ext_resource type="PackedScene" uid="uid://cyoyqx8r346go" path="res://Scenes/GameOverUi/GameOverUi.tscn" id="7_1q8bt"]
 
-[node name="GameScreen" type="Control"]
+[node name="Game" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_gtmyu")
+script = ExtResource("1_y3kpf")
 
 [node name="HB" type="HBoxContainer" parent="."]
 layout_mode = 1
@@ -50,14 +52,14 @@ size_flags_vertical = 6
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Moves"
-label_settings = ExtResource("2_swhq7")
+label_settings = ExtResource("2_3k6gv")
 
 [node name="MovesLabel" type="Label" parent="HB/MC/VB/HB"]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "0"
-label_settings = ExtResource("2_swhq7")
+label_settings = ExtResource("2_3k6gv")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="HB/MC/VB"]
 layout_mode = 2
@@ -68,14 +70,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Pairs
 "
-label_settings = ExtResource("2_swhq7")
+label_settings = ExtResource("2_3k6gv")
 
 [node name="PairsLabel" type="Label" parent="HB/MC/VB/HBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "0 / 12"
-label_settings = ExtResource("2_swhq7")
+label_settings = ExtResource("2_3k6gv")
 
 [node name="Spacer" type="Control" parent="HB/MC/VB"]
 custom_minimum_size = Vector2(0, 24)
@@ -86,8 +88,8 @@ size_flags_vertical = 4
 [node name="ExitButton" type="TextureButton" parent="HB/MC/VB"]
 layout_mode = 2
 size_flags_horizontal = 4
-texture_normal = ExtResource("3_lqmns")
-texture_pressed = ExtResource("4_gnajj")
+texture_normal = ExtResource("3_1q8bt")
+texture_pressed = ExtResource("4_gvja8")
 
 [node name="PairsLabel2" type="Label" parent="HB/MC/VB/ExitButton"]
 layout_mode = 1
@@ -99,8 +101,16 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Exit"
-label_settings = ExtResource("5_gnajj")
+label_settings = ExtResource("5_m1o7v")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Scorer" parent="." instance=ExtResource("6_3k6gv")]
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+
+[node name="GameOverUi" parent="." instance=ExtResource("7_1q8bt")]
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="HB/MC/VB/ExitButton" to="." method="_on_exit_button_pressed"]

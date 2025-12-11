@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cptgadtwoiilg" path="res://Scenes/Master/Master.gd" id="1_7tgqy"]
 [ext_resource type="Texture2D" uid="uid://cn35ob36swa1p" path="res://assets/images/backgroundEmpty.png" id="1_h6g34"]
 [ext_resource type="PackedScene" uid="uid://8rxx1br3slxb" path="res://Scenes/Main/Main.tscn" id="2_o4rt4"]
-[ext_resource type="PackedScene" uid="uid://s4uxj62h2h73" path="res://Scenes/GameScreen/GameScreen.tscn" id="4_1t0lv"]
+[ext_resource type="PackedScene" uid="uid://s4uxj62h2h73" path="res://Scenes/Game/Game.tscn" id="4_1t0lv"]
 
 [node name="Master" type="Control"]
 layout_mode = 3
@@ -29,6 +29,5 @@ expand_mode = 1
 [node name="Main" parent="." instance=ExtResource("2_o4rt4")]
 layout_mode = 1
 
-[node name="GameScreen" parent="." instance=ExtResource("4_1t0lv")]
-visible = false
+[node name="Game" parent="." instance=ExtResource("4_1t0lv")]
 layout_mode = 1

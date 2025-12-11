@@ -1,7 +1,7 @@
 extends Control
 
 @onready var music: AudioStreamPlayer = $Music
-@onready var game: Control = $GameScreen
+@onready var game: Control = $Game
 @onready var main: Control = $Main
 
 # Called when the node enters the scene tree for the first time.
